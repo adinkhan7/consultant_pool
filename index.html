@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dRi Consultants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#c01823;--red-dark:#96121b;--red-faint:#fdf0f0;
+  --ink:#1a2535;--ink2:#3d4f5c;--ink3:#8a9baa;
+  --bg:#f7f6f4;--bg2:#ffffff;--line:#e4e0d8;
+  --green:#1e7a47;--gold:#b8860b;
+  --shadow:0 2px 20px rgba(26,37,53,.09);--r:7px;
+}
+body.dark{--ink:#e8eaed;--ink2:#9aa5b1;--ink3:#4a5568;--bg:#000;--bg2:#0d0d0d;--line:#1e1e1e;--shadow:0 2px 20px rgba(0,0,0,.6)}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;min-height:100vh;transition:background .2s,color .2s}
+
+/* ── LOGIN ── */
+#loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg)}
+.login-card{background:var(--bg2);border-radius:16px;padding:40px 36px;width:360px;box-shadow:0 8px 40px rgba(0,0,0,.12);border:1px solid var(--line)}
+.login-logo{font-family:'Crimson Pro',serif;font-size:36px;font-weight:600;color:var(--red);text-align:center;margin-bottom:4px}
+.login-sub{text-align:center;font-size:12px;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px}
+.login-divider{height:2px;background:var(--red);border-radius:2px;margin-bottom:28px}
+.login-field{display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
+.login-field label{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.login-field input{padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--r);font-family:inherit;font-size:14px;color:var(--ink);background:var(--bg);transition:border-color .15s}
+.login-field input:focus{outline:none;border-color:var(--red);background:var(--bg2)}
+.login-btn{width:100%;padding:12px;background:var(--red);color:#fff;border:none;border-radius:var(--r);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-top:8px;transition:background .15s}
+.login-btn:hover{background:var(--red-dark)}
+.login-btn:disabled{background:#e08a90;cursor:not-allowed}
+.login-err{color:var(--red);font-size:12.5px;margin-top:8px;text-align:center;min-height:18px}
+.login-switch{text-align:center;margin-top:18px;font-size:12.5px;color:var(--ink3)}
+.login-switch a{color:var(--red);cursor:pointer;font-weight:500;text-decoration:none}
+.login-switch a:hover{text-decoration:underline}
+
+/* ── HEADER ── */
+header{background:var(--red);border-bottom:3px solid var(--red-dark);padding:0 40px;position:sticky;top:0;z-index:200;box-shadow:0 4px 16px rgba(192,24,35,.35)}
+.hinner{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1400px;margin:0 auto}
+.hbrand{display:flex;align-items:center;gap:14px}
+.hdri{font-family:'Crimson Pro',serif;font-size:28px;font-weight:600;color:#fff;letter-spacing:-.01em;line-height:1}
+.hdiv{width:1px;height:26px;background:rgba(255,255,255,.35)}
+.htitle-main{font-family:'Crimson Pro',serif;font-size:19px;font-weight:600;color:#fff;display:block;line-height:1.1}
+.htitle-sub{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65);display:block}
+.hright{display:flex;align-items:center;gap:12px}
+.hmeta{font-size:12px;color:rgba(255,255,255,.7);font-weight:500}
+.hrole-badge{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:50px;background:rgba(255,255,255,.2);color:#fff}
+.huser{font-size:12.5px;color:rgba(255,255,255,.85);font-weight:500}
+.theme-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;transition:background .15s;flex-shrink:0}
+.theme-btn:hover{background:rgba(255,255,255,.28)}
+.icon-moon{display:none}
+body.dark .icon-sun{display:none}
+body.dark .icon-moon{display:block}
+.logout-btn{padding:5px 12px;border-radius:50px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:background .15s}
+.logout-btn:hover{background:rgba(255,255,255,.28)}
+
+/* ── MAIN ── */
+main{max-width:1400px;margin:0 auto;padding:24px 40px 80px}
+
+/* ── TOOLBAR ── */
+.toolbar{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.search-row{width:100%;position:relative;display:flex;align-items:center}
+.search-row svg{position:absolute;left:14px;color:var(--ink3);pointer-events:none}
+.search-row input{width:100%;padding:11px 14px 11px 40px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--bg2);font-family:inherit;font-size:14px;color:var(--ink);transition:border-color .15s}
+.search-row input::placeholder{color:var(--ink3)}
+.search-row input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(192,24,35,.1)}
+.filter-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;position:relative;z-index:50}
+.filter-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filter-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.filter-row select{padding:8px 30px 8px 13px;border:1.5px solid var(--line);border-radius:50px;background:var(--bg2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%238a9baa' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;-webkit-appearance:none;appearance:none;font-family:inherit;font-size:13px;color:var(--ink);cursor:pointer;font-weight:500;transition:border-color .15s}
+body.dark .filter-row select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%234a5568' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")}
+.filter-row select:hover,.filter-row select:focus{border-color:var(--red);outline:none}
+.filter-row input[type=number]{width:108px;padding:8px 12px;border:1.5px solid var(--line);border-radius:50px;background:var(--bg2);font-family:inherit;font-size:13px;color:var(--ink);font-weight:500;transition:border-color .15s}
+.filter-row input[type=number]::placeholder{color:var(--ink3)}
+.filter-row input[type=number]:hover,.filter-row input[type=number]:focus{border-color:var(--red);outline:none}
+.btn-ghost{padding:8px 16px;border-radius:50px;border:1.5px solid var(--line);background:var(--bg2);font-family:inherit;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-ghost:hover{border-color:var(--red);color:var(--red);box-shadow:0 2px 8px rgba(192,24,35,.12)}
+
+/* ── MANAGE DROPDOWN ── */
+.manage-dropdown-wrap{position:relative}
+.manage-trigger{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--bg2);border:1.5px solid var(--line);border-radius:50px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;color:var(--ink2);transition:all .15s;white-space:nowrap}
+.manage-trigger:hover{border-color:var(--red);color:var(--red);box-shadow:0 2px 8px rgba(192,24,35,.12)}
+.manage-label{display:flex;align-items:center;gap:7px}
+.manage-arrow{transition:transform .25s;color:var(--ink3);flex-shrink:0}
+.manage-body{position:absolute;top:calc(100% + 8px);right:0;background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(26,37,53,.12);overflow:hidden;max-height:0;opacity:0;pointer-events:none;transition:max-height .25s ease,opacity .2s ease,padding .25s ease;z-index:250;min-width:200px}
+body.dark .manage-body{background:#111;border-color:#222}
+.manage-body.open{max-height:200px;opacity:1;pointer-events:all;padding:6px}
+.manage-btns{display:flex;flex-direction:row;gap:6px}
+.manage-btns .cbtn{flex:1;justify-content:center;padding:9px 10px;font-size:13px;border-radius:7px}
+.trash-btn,.history-btn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink3);transition:all .15s;flex-shrink:0}
+.trash-btn:hover{border-color:var(--red);color:var(--red);box-shadow:0 2px 8px rgba(192,24,35,.15)}
+.history-btn:hover{border-color:#2a5bd7;color:#2a5bd7;box-shadow:0 2px 8px rgba(42,91,215,.15)}
+
+/* ── TABLE ── */
+.twrap{background:var(--bg2);border-radius:10px;box-shadow:var(--shadow);overflow:visible;border:1px solid var(--line);margin-bottom:0;transition:border-color .2s}
+table{width:100%;border-collapse:collapse}
+thead th:first-child{border-radius:10px 0 0 0}
+thead th:last-child{border-radius:0 10px 0 0}
+tbody tr:last-child td:first-child{border-radius:0 0 0 10px}
+tbody tr:last-child td:last-child{border-radius:0 0 10px 0}
+thead{background:var(--red)}
+th{padding:11px 16px;font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;text-align:left;color:rgba(255,255,255,.85);cursor:pointer;white-space:nowrap;user-select:none;transition:background .12s}
+th:hover{background:var(--red-dark);color:#fff}
+td{padding:11px 16px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr{position:relative}
+tbody tr td:first-child{border-left:3px solid transparent;transition:border-left-color .2s}
+tbody tr:hover td{background:rgba(192,24,35,.02)}
+body.dark tbody tr:hover td{background:rgba(255,255,255,.03)}
+tbody tr:hover td:first-child{border-left-color:var(--red)}
+.nc{font-weight:600;color:var(--ink)}
+.tipw{position:relative;display:inline-flex;align-items:center;gap:5px}
+.tipw .tip{visibility:hidden;opacity:0;background:#1a2535;color:#e8ecef;padding:10px 14px;border-radius:8px;position:absolute;z-index:500;top:calc(100% + 8px);left:0;width:260px;font-size:12.5px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.2);pointer-events:none;transition:opacity .15s;font-weight:400;white-space:normal}
+body.dark .tipw .tip{background:#111;border:1px solid #222}
+.tipw .tip.flip{top:auto;bottom:calc(100% + 8px)}
+.tipw:hover .tip{visibility:visible;opacity:1}
+.badge{display:inline-block;padding:2px 10px;border-radius:50px;font-size:11px;font-weight:600;letter-spacing:.04em}
+.ba{background:#d6f5e6;color:var(--green)}
+.bb{background:#fde8e8;color:var(--red)}
+body.dark .ba{background:#0a2a18;color:#4caf82}
+body.dark .bb{background:#1a0305;color:#e57373}
+.status-pending{background:#fff8e1;color:#b8860b;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.empty{text-align:center;color:var(--ink3);padding:48px 20px!important;font-size:15px}
+
+/* ── SCORE DISPLAY ── */
+.score-stars{display:inline-flex;gap:2px;font-size:14px}
+.score-empty{color:#ddd}
+body.dark .score-empty{color:#333}
+
+/* ── REFERRAL TOOLTIP ICON ── */
+.ref-icon{width:16px;height:16px;border-radius:50%;background:var(--line);color:var(--ink3);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:default;flex-shrink:0;transition:background .12s}
+.tipw:hover .ref-icon{background:var(--red);color:#fff}
+
+/* ── CV TAGS ── */
+.cv-tag{display:inline-flex;align-items:center;padding:3px 10px;background:#ffffff;color:var(--ink2);border:1.5px solid #d0d5dd;border-radius:5px;font-size:11.5px;font-weight:600;text-decoration:none;margin-right:4px;box-shadow:0 1px 3px rgba(0,0,0,.07);transition:background .12s,color .12s,border-color .12s;letter-spacing:.02em}
+.cv-tag:hover{background:#f0f0f0;border-color:#aaa;color:var(--ink)}
+body.dark .cv-tag{background:#1a1a1a;color:#b0bec5;border-color:#2a2a2a;box-shadow:none}
+body.dark .cv-tag:hover{background:#252525;border-color:#444;color:#e0e0e0}
+
+/* ── ROW ACTIONS ── */
+.action-td{position:relative;width:70px}
+.row-btns{position:absolute;right:0;top:50%;transform:translateY(-50%) translateX(16px);opacity:0;display:flex;gap:5px;pointer-events:none;transition:transform .2s cubic-bezier(.34,1.4,.64,1),opacity .15s}
+tbody tr:hover .row-btns{transform:translateY(-50%) translateX(0);opacity:1;pointer-events:all}
+.rbtn{width:30px;height:30px;border-radius:7px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s,box-shadow .15s;flex-shrink:0}
+.rbtn:hover{transform:scale(1.15)}
+.rbtn-edit{background:#e8f0fe;color:#2a5bd7;box-shadow:0 1px 4px rgba(42,91,215,.2)}
+.rbtn-edit:hover{background:#2a5bd7;color:#fff;box-shadow:0 3px 12px rgba(42,91,215,.45)}
+.rbtn-del{background:#fde8e8;color:var(--red);box-shadow:0 1px 4px rgba(192,24,35,.2)}
+.rbtn-del:hover{background:var(--red);color:#fff;box-shadow:0 3px 12px rgba(192,24,35,.45)}
+body.dark .rbtn-edit{background:#0d1a3a;color:#7da4f5}
+body.dark .rbtn-del{background:#1a0305;color:#e57373}
+.row-del-confirm{position:absolute;right:0;top:50%;transform:translateY(-50%) translateX(110%);opacity:0;pointer-events:none;display:flex;align-items:center;transition:transform .22s cubic-bezier(.34,1.2,.64,1),opacity .18s ease;z-index:30;white-space:nowrap}
+.row-del-confirm.show{transform:translateY(-50%) translateX(0);opacity:1;pointer-events:all}
+.action-td.confirming .row-btns{opacity:0;pointer-events:none}
+.rdel-confirm-btn{margin-left:6px;padding:6px 16px;background:var(--red);color:#fff;border:none;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:-3px 0 12px rgba(192,24,35,.35);transition:background .12s}
+.rdel-confirm-btn:hover{background:var(--red-dark)}
+
+/* ── INLINE EDIT ROW ── */
+.edit-row td{background:var(--bg)!important;padding:14px 10px!important;border-bottom:2px solid var(--red)!important}
+body.dark .edit-row td{background:#0a0a0a!important}
+.edit-row-inner{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.edit-field{display:flex;flex-direction:column;gap:3px}
+.edit-field label{font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.edit-field input,.edit-field select{padding:6px 9px;border:1.5px solid var(--line);border-radius:6px;font-family:inherit;font-size:13px;color:var(--ink);background:var(--bg2);transition:border-color .12s}
+.edit-field input:focus,.edit-field select:focus{outline:none;border-color:var(--red)}
+.edit-field-sm input{width:70px}
+.edit-field-md input{width:130px}
+.edit-field-lg input{width:180px}
+.edit-actions{display:flex;gap:6px;align-items:flex-end;padding-bottom:1px}
+.ebtn-save{padding:7px 16px;background:#2a5bd7;color:#fff;border:none;border-radius:6px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ebtn-save:hover{background:#1e45a8}
+.ebtn-cancel{padding:7px 12px;background:transparent;color:var(--ink3);border:1.5px solid var(--line);border-radius:6px;font-family:inherit;font-size:13px;cursor:pointer}
+.ebtn-cancel:hover{border-color:var(--ink3);color:var(--ink)}
+.cv-option-group{display:flex;flex-direction:column;gap:6px}
+.cv-option-group>label{font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.cv-radio-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cv-radio-label{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);cursor:pointer;padding:5px 10px;border:1.5px solid var(--line);border-radius:50px;transition:all .12s}
+.cv-radio-label input[type=radio]{display:none}
+.cv-radio-label.selected{border-color:var(--red);color:var(--red);background:var(--red-faint)}
+.cv-current-link{font-size:12px;color:#2a5bd7;text-decoration:none}
+.cv-current-link:hover{text-decoration:underline}
+
+/* ── SCORE EDITOR (inline) ── */
+.score-row td{background:#f0f4ff!important;padding:12px 16px!important;border-bottom:2px solid #2a5bd7!important}
+body.dark .score-row td{background:#0d1a3a!important}
+.score-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.star-picker{display:flex;gap:4px}
+.star-btn{font-size:22px;background:none;border:none;cursor:pointer;opacity:.35;transition:opacity .1s,transform .1s;line-height:1}
+.star-btn.active,.star-btn:hover{opacity:1;transform:scale(1.15)}
+.score-note-input{flex:1;min-width:200px;padding:7px 11px;border:1.5px solid var(--line);border-radius:6px;font-family:inherit;font-size:13px;color:var(--ink);background:var(--bg2)}
+.score-note-input:focus{outline:none;border-color:#2a5bd7}
+.sbtn-save{padding:7px 16px;background:#2a5bd7;color:#fff;border:none;border-radius:6px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.sbtn-cancel{padding:7px 12px;background:transparent;color:var(--ink3);border:1.5px solid var(--line);border-radius:6px;font-family:inherit;font-size:13px;cursor:pointer}
+
+/* ── MANAGE ACCORDION (below table) ── */
+.manage-wrap{margin-top:16px}
+.cbtn{display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:50px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;border:2px solid transparent;transition:all .15s}
+.cadd{background:var(--red);color:#fff;border-color:var(--red)}
+.cadd:hover{background:var(--red-dark);border-color:var(--red-dark);transform:translateY(-1px);box-shadow:0 4px 14px rgba(192,24,35,.3)}
+.cedit{background:#f0f4ff;color:#2a5bd7;border-color:#c5d3f5!important}
+.cedit:hover{background:#2a5bd7;color:#fff;transform:none;box-shadow:none}
+.crem{background:var(--bg2);color:var(--ink);border-color:var(--line)}
+.crem:hover{border-color:var(--ink3);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+body.dark .crem{background:#0d0d0d;border-color:#1f1f1f;color:#f0f0f0}
+
+/* ── BACKDROP + PANELS ── */
+.backdrop{display:none;position:fixed;inset:0;background:rgba(15,20,30,.55);z-index:300;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.backdrop.open{display:flex;align-items:center;justify-content:center;animation:fadein .18s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.panel{position:fixed;top:50%;left:50%;width:500px;max-height:88vh;background:var(--bg2);z-index:400;box-shadow:0 24px 64px rgba(0,0,0,.25);display:flex;flex-direction:column;border-radius:16px;transform:translate(-50%,-50%) scale(.92);opacity:0;pointer-events:none;transition:transform .22s cubic-bezier(.34,1.4,.64,1),opacity .16s ease}
+.panel-wide{width:720px}
+.panel.open{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:all}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);flex-shrink:0;border-radius:16px 16px 0 0;background:var(--bg2)}
+.ph h2{font-family:'Crimson Pro',serif;font-size:22px;font-weight:600;color:var(--ink)}
+.pclose{background:none;border:none;font-size:18px;color:var(--ink3);cursor:pointer;padding:4px 8px;border-radius:6px;line-height:1;transition:background .12s,color .12s}
+.pclose:hover{background:var(--line);color:var(--ink)}
+.pb{flex:1;overflow-y:auto;padding:22px 24px;overscroll-behavior:contain}
+.phint{font-size:13px;color:#7a6a2a;background:#fff8e1;border-left:3px solid #f0b429;padding:9px 13px;border-radius:0 6px 6px 0;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+body.dark .phint{background:#1a1500;color:#b8a050}
+
+/* ── FORM ── */
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.field label small{text-transform:none;font-weight:400;letter-spacing:0}
+.req{color:var(--red)}
+.field input,.field select,.field textarea{padding:9px 11px;border:1.5px solid var(--line);border-radius:var(--r);font-family:inherit;font-size:14px;color:var(--ink);background:var(--bg);transition:border-color .15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);background:var(--bg2);box-shadow:0 0 0 3px rgba(192,24,35,.08)}
+.field textarea{height:78px;resize:vertical}
+.fdrop{border:2px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center;cursor:pointer;color:var(--ink3);transition:all .15s;position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px}
+.fdrop:hover,.fdrop.dragover{border-color:var(--red);background:var(--red-faint);color:var(--red)}
+.fdrop.hasfile{border-color:var(--green);background:#f0faf5;color:var(--green)}
+.fdrop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.bprim{width:100%;padding:12px;background:var(--red);color:#fff;border:none;border-radius:var(--r);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s;margin-top:6px}
+.bprim:hover{background:var(--red-dark)}
+.bprim:disabled{background:#e08a90;cursor:not-allowed}
+
+/* ── CONFIRM SLIDE BAR ── */
+.confirm-bar{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 20px;border-radius:14px;display:flex;align-items:center;gap:14px;z-index:600;box-shadow:0 8px 32px rgba(0,0,0,.35);font-size:13.5px;white-space:nowrap;transition:bottom .28s cubic-bezier(.34,1.2,.64,1);min-width:320px;max-width:90vw}
+body.dark .confirm-bar{border:1px solid #2a2a2a}
+.confirm-bar.open{bottom:28px}
+.confirm-bar-msg{flex:1;font-size:13.5px}
+.confirm-yes{padding:7px 16px;border-radius:7px;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:filter .12s;white-space:nowrap}
+.confirm-yes:hover{filter:brightness(1.15)}
+.confirm-yes-red{background:var(--red);color:#fff}
+.confirm-yes-blue{background:#2a5bd7;color:#fff}
+.confirm-no{padding:7px 14px;border-radius:7px;border:1.5px solid rgba(255,255,255,.25);background:transparent;font-family:inherit;font-size:13px;font-weight:500;color:rgba(255,255,255,.8);cursor:pointer}
+.confirm-no:hover{border-color:rgba(255,255,255,.6)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:50px;display:flex;align-items:center;gap:14px;z-index:999;box-shadow:0 4px 24px rgba(0,0,0,.28);font-size:13.5px;white-space:nowrap;animation:slideup .2s ease}
+body.dark .toast{background:#111;border:1px solid #222}
+.toast.hidden{display:none}
+.toast button{background:var(--red);color:#fff;border:none;padding:5px 14px;border-radius:50px;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit}
+.toast .tx{background:transparent;color:#888;font-size:15px;padding:2px 4px}
+@keyframes slideup{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* ── CONSULTANT CV MAKER VIEW ── */
+#consultantView{max-width:800px;margin:0 auto;padding:32px 24px 80px}
+.cv-maker-header{text-align:center;margin-bottom:32px}
+.cv-maker-header h1{font-family:'Crimson Pro',serif;font-size:30px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.cv-maker-header p{color:var(--ink3);font-size:14px}
+.cv-section{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.cv-section-title{font-family:'Crimson Pro',serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--red);display:flex;align-items:center;gap:8px}
+.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cv-grid .field-full{grid-column:1/-1}
+.cv-submit-btn{width:100%;padding:14px;background:var(--red);color:#fff;border:none;border-radius:var(--r);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s;margin-top:8px}
+.cv-submit-btn:hover{background:var(--red-dark)}
+.cv-submit-btn:disabled{background:#e08a90;cursor:not-allowed}
+.cv-success{text-align:center;padding:40px 20px;color:var(--green)}
+.cv-success svg{margin-bottom:12px;color:var(--green)}
+.cv-success h2{font-family:'Crimson Pro',serif;font-size:24px;margin-bottom:8px}
+.cv-success p{color:var(--ink3);font-size:14px}
+
+/* ── USER MANAGEMENT ── */
+.user-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.user-row:last-child{border-bottom:none}
+.user-info{display:flex;flex-direction:column;gap:2px}
+.user-name{font-weight:600;color:var(--ink);font-size:14px}
+.user-role{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:50px}
+.role-admin{background:#fde8e8;color:var(--red)}
+.role-consultant{background:#e8f5e9;color:var(--green)}
+.user-del-btn{background:transparent;border:1.5px solid #f0c0c0;color:var(--red);padding:4px 10px;border-radius:5px;font-size:12px;cursor:pointer;font-family:inherit}
+.user-del-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+
+@media(max-width:700px){
+  main,#consultantView{padding:18px 16px 60px}
+  header{padding:0 16px}
+  .panel,.panel-wide{width:calc(100vw - 32px)}
+  .cv-grid{grid-template-columns:1fr}
+  .cv-grid .field-full{grid-column:1}
+  .frow{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── LOGIN SCREEN ── -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">dRi</div>
+    <div class="login-sub">Development Research Initiative</div>
+    <div class="login-divider"></div>
+    <div class="login-field">
+      <label>Username</label>
+      <input id="loginUser" placeholder="Enter username" autocomplete="username">
+    </div>
+    <div class="login-field">
+      <label>Password</label>
+      <input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password">
+    </div>
+    <button class="login-btn" id="loginBtn" onclick="doLogin()">Sign In</button>
+    <div class="login-err" id="loginErr"></div>
+    <div class="login-switch">
+      Are you a consultant? <a onclick="showCVMakerPublic()">Submit your CV →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── ADMIN APP ── -->
+<div id="adminApp" style="display:none">
+  <header>
+    <div class="hinner">
+      <div class="hbrand">
+        <span class="hdri">dRi</span>
+        <div class="hdiv"></div>
+        <div>
+          <span class="htitle-main">Consultant Database</span>
+          <span class="htitle-sub">Development Research Initiative</span>
+        </div>
+      </div>
+      <div class="hright">
+        <button class="theme-btn" onclick="toggleTheme()" title="Toggle dark mode">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <span class="hrole-badge">Admin</span>
+        <span class="huser" id="hDisplayName"></span>
+        <div class="hmeta" id="hmeta">—</div>
+        <button class="logout-btn" onclick="logout()">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="search-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="searchInput" placeholder="Search by name, expertise, location…">
+      </div>
+      <div class="filter-row">
+        <div class="filter-left">
+          <select id="availabilityFilter"><option value="">All Availability</option><option value="Available">Available</option><option value="Busy">Busy</option></select>
+          <select id="locationFilter"><option value="">All Locations</option></select>
+          <select id="expertiseFilter"><option value="">All Expertise</option></select>
+          <select id="statusFilter"><option value="">All Status</option><option value="Active">Active</option><option value="Pending">Pending</option></select>
+          <input id="rateMin" type="number" placeholder="Rate min" min="0">
+          <input id="rateMax" type="number" placeholder="Rate max" min="0">
+          <button class="btn-ghost" onclick="clearFilters()">Clear</button>
+          <button class="btn-ghost" onclick="loadConsultants()">↻ Refresh</button>
+        </div>
+        <div class="filter-right">
+          <div class="manage-dropdown-wrap">
+            <button class="manage-trigger" onclick="toggleManage()">
+              <span class="manage-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Manage
+              </span>
+              <svg class="manage-arrow" id="manageArrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="manage-body" id="manageBody">
+              <div class="manage-btns">
+                <button class="cbtn cadd" onclick="openPanel('add')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Add
+                </button>
+                <button class="cbtn cedit" onclick="openPanel('users')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Users
+                </button>
+                <button class="cbtn crem" onclick="openPanel('remove')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Remove
+                </button>
+              </div>
+            </div>
+          </div>
+          <button class="history-btn" onclick="openPanel('history')" title="Edit history">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </button>
+          <button class="trash-btn" onclick="openPanel('trash')" title="Trash">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6m4-6v6"/><path d="M9 6V4h6v2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="twrap">
+      <table id="mainTable"><thead></thead><tbody><tr><td colspan="99" class="empty">Loading…</td></tr></tbody></table>
+    </div>
+  </main>
+</div>
+
+<!-- ── CONSULTANT CV MAKER VIEW ── -->
+<div id="consultantView" style="display:none">
+  <header>
+    <div class="hinner">
+      <div class="hbrand">
+        <span class="hdri">dRi</span>
+        <div class="hdiv"></div>
+        <div>
+          <span class="htitle-main">CV Submission</span>
+          <span class="htitle-sub">Development Research Initiative</span>
+        </div>
+      </div>
+      <div class="hright">
+        <button class="theme-btn" onclick="toggleTheme()" title="Toggle dark mode">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <span class="hrole-badge" id="cRoleBadge">Consultant</span>
+        <span class="huser" id="cDisplayName"></span>
+        <button class="logout-btn" onclick="logout()" id="cLogoutBtn" style="display:none">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div style="max-width:760px;margin:0 auto;padding:32px 24px 80px" id="cvMakerWrap">
+    <div class="cv-maker-header">
+      <h1>Submit Your Profile</h1>
+      <p>Fill in your details below. Our team will review your submission and follow up.</p>
+    </div>
+
+    <form id="cvMakerForm">
+      <div class="cv-section">
+        <div class="cv-section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Personal Information
+        </div>
+        <div class="cv-grid">
+          <div class="field"><label>Full Name <span class="req">*</span></label><input name="Name" placeholder="Dr. Jane Smith" required></div>
+          <div class="field"><label>Age</label><input name="Age" type="number" placeholder="35" min="18" max="99"></div>
+          <div class="field"><label>Location</label><input name="Location" placeholder="Dhaka"></div>
+          <div class="field"><label>Hourly Rate (USD)</label><input name="Hourly Rate (USD)" type="number" placeholder="85" min="0"></div>
+          <div class="field"><label>Availability</label>
+            <select name="Availability"><option value="Available">Available</option><option value="Busy">Busy</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Professional Details
+        </div>
+        <div class="cv-grid">
+          <div class="field"><label>Area of Expertise <span class="req">*</span></label><input name="Expertise" placeholder="e.g. Development Economics" required></div>
+          <div class="field"><label>Years of Experience</label><input name="Years Exp" type="number" placeholder="10" min="0"></div>
+          <div class="field field-full"><label>Professional Summary</label><textarea name="Summary" placeholder="Brief overview of your background, key skills, and what you bring to dRi…" style="height:100px"></textarea></div>
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Upload CV <span style="font-size:13px;font-weight:400;color:var(--ink3)"> (PDF or Word)</span>
+        </div>
+        <div class="fdrop" id="cvDropZone">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span id="cvDropLabel">Drop your CV here or click to browse</span>
+          <input type="file" id="cvMakerFile" accept=".pdf,.doc,.docx">
+        </div>
+      </div>
+
+      <button type="submit" class="cv-submit-btn" id="cvSubmitBtn">Submit Profile to dRi</button>
+    </form>
+
+    <div class="cv-success" id="cvSuccess" style="display:none">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <h2>Profile Submitted!</h2>
+      <p>Thank you. The dRi team will review your submission and be in touch shortly.</p>
+    </div>
+  </div>
+</div>
+
+<!-- BACKDROP + PANELS -->
+<div class="backdrop" id="backdrop" onclick="closePanel()"></div>
+
+<!-- ADD PANEL -->
+<div class="panel" id="addPanel">
+  <div class="ph"><h2>Add Consultant</h2><button class="pclose" onclick="closePanel()">✕</button></div>
+  <div class="pb">
+    <form id="addForm">
+      <div class="field"><label>Name <span class="req">*</span></label><input name="Name" placeholder="Full name" required></div>
+      <div class="frow">
+        <div class="field"><label>Age</label><input name="Age" type="number" min="18" max="99"></div>
+        <div class="field"><label>Years Exp</label><input name="Years Exp" type="number" min="0"></div>
+      </div>
+      <div class="field"><label>Expertise</label><input name="Expertise" placeholder="e.g. Development Economics"></div>
+      <div class="frow">
+        <div class="field"><label>Location</label><input name="Location" placeholder="City"></div>
+        <div class="field"><label>Hourly Rate (USD)</label><input name="Hourly Rate (USD)" type="number" min="0"></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Availability</label><select name="Availability"><option value="Available">Available</option><option value="Busy">Busy</option></select></div>
+        <div class="field"><label>Referred By</label><input name="Referred By" placeholder="Who referred this person?"></div>
+      </div>
+      <div class="field"><label>CV Summary</label><textarea name="Summary" placeholder="Brief professional summary…"></textarea></div>
+      <div class="field"><label>Upload CV</label>
+        <div class="fdrop" id="fileDrop">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span id="fileLabel">Drop CV here or click to browse</span>
+          <input type="file" id="cvFile" accept=".pdf,.doc,.docx">
+        </div>
+      </div>
+      <button type="submit" class="bprim" id="submitBtn">Add Consultant</button>
+    </form>
+  </div>
+</div>
+
+<!-- REMOVE PANEL -->
+<div class="panel panel-wide" id="removePanel">
+  <div class="ph"><h2>Remove Consultant</h2><button class="pclose" onclick="closePanel()">✕</button></div>
+  <div class="pb">
+    <div class="phint">Deleted consultants are moved to <strong>Trash</strong> and can be restored.</div>
+    <div class="twrap" style="margin:0"><table id="removeTable"><thead></thead><tbody></tbody></table></div>
+  </div>
+</div>
+
+<!-- TRASH PANEL -->
+<div class="panel panel-wide" id="trashPanel">
+  <div class="ph"><h2>🗑 Deleted Consultants</h2><button class="pclose" onclick="closePanel()">✕</button></div>
+  <div class="pb">
+    <div class="phint">
+      <span>Deleted consultants can be restored.</span>
+      <button class="btn-ghost" style="border-radius:6px;font-size:12px;color:var(--red);border-color:#f0c0c0;padding:4px 12px" onclick="emptyTrash()">Empty Trash</button>
+    </div>
+    <div class="twrap" style="margin:0"><table id="trashTable"><thead></thead><tbody></tbody></table></div>
+  </div>
+</div>
+
+<!-- HISTORY PANEL -->
+<div class="panel panel-wide" id="historyPanel">
+  <div class="ph"><h2>🕓 Edit History</h2><button class="pclose" onclick="closePanel()">✕</button></div>
+  <div class="pb">
+    <div class="phint">
+      <span>Previous versions of edited consultants.</span>
+      <button class="btn-ghost" style="border-radius:6px;font-size:12px;padding:4px 12px;color:#2a5bd7;border-color:#c5d3f5" onclick="clearHistory()">Clear History</button>
+    </div>
+    <div class="twrap" style="margin:0"><table id="historyTable"><thead></thead><tbody></tbody></table></div>
+  </div>
+</div>
+
+<!-- USERS PANEL -->
+<div class="panel" id="usersPanel">
+  <div class="ph"><h2>👥 User Management</h2><button class="pclose" onclick="closePanel()">✕</button></div>
+  <div class="pb">
+    <div class="twrap" style="margin-bottom:20px">
+      <div id="usersList" style="min-height:60px"><div style="padding:20px;text-align:center;color:var(--ink3)">Loading…</div></div>
+    </div>
+    <h3 style="font-family:'Crimson Pro',serif;font-size:17px;margin-bottom:14px;color:var(--ink)">Add New User</h3>
+    <form id="addUserForm">
+      <div class="frow">
+        <div class="field"><label>Username</label><input id="nu-user" placeholder="jsmith" required></div>
+        <div class="field"><label>Display Name</label><input id="nu-name" placeholder="Jane Smith" required></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Password</label><input id="nu-pass" type="password" placeholder="Min 6 chars" required></div>
+        <div class="field"><label>Role</label>
+          <select id="nu-role"><option value="consultant">Consultant</option><option value="admin">Admin</option></select>
+        </div>
+      </div>
+      <button type="submit" class="bprim" style="margin-top:4px">Create User</button>
+    </form>
+  </div>
+</div>
+
+<!-- CONFIRM BAR -->
+<div class="confirm-bar" id="confirmBar">
+  <span class="confirm-bar-msg" id="confirmMsg"></span>
+  <button class="confirm-no" onclick="confirmNo()">Cancel</button>
+  <button class="confirm-yes" id="confirmYesBtn" onclick="confirmYes()">Confirm</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden">
+  <span id="toastMsg"></span>
+  <button class="tx" onclick="dismissToast()">✕</button>
+</div>
+
+<script src="config.js"></script>
+<script>
+// ── THEME
+function toggleTheme(){document.body.classList.toggle('dark');localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light')}
+(function(){const s=localStorage.getItem('theme'),p=window.matchMedia('(prefers-color-scheme:dark)').matches;if(s==='dark'||(s===null&&p))document.body.classList.add('dark')})();
+
+// ── SESSION
+var _session = null;
+function getToken(){return _session?_session.token:null}
+function getRole(){return _session?_session.role:null}
+
+// ── SHA-256
+// Uses crypto.subtle on HTTPS/localhost; falls back to pure-JS on file://
+function _sha256fallback(str){
+  var bytes=[];
+  for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);if(c<128)bytes.push(c);else if(c<2048)bytes.push(0xc0|(c>>6),0x80|(c&63));else bytes.push(0xe0|(c>>12),0x80|((c>>6)&63),0x80|(c&63));}
+  var msgLen=bytes.length;
+  bytes.push(0x80);
+  while(bytes.length%64!==56)bytes.push(0);
+  var bitLen=msgLen*8;
+  bytes.push(0,0,0,0,(bitLen>>>24)&0xff,(bitLen>>>16)&0xff,(bitLen>>>8)&0xff,bitLen&0xff);
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  function rotr(x,n){return(x>>>n)|(x<<(32-n));}
+  for(var o=0;o<bytes.length;o+=64){
+    var w=new Array(64);
+    for(var i=0;i<16;i++)w[i]=(bytes[o+i*4]<<24)|(bytes[o+i*4+1]<<16)|(bytes[o+i*4+2]<<8)|bytes[o+i*4+3];
+    for(var i=16;i<64;i++){var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(var i=0;i<64;i++){var S1=rotr(e,6)^rotr(e,11)^rotr(e,25);var ch=(e&f)^(~e&g);var t1=(h+S1+ch+K[i]+w[i])|0;var S0=rotr(a,2)^rotr(a,13)^rotr(a,22);var maj=(a&b)^(a&c)^(b&c);var t2=(S0+maj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;}
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  return H.map(function(x){return('00000000'+(x>>>0).toString(16)).slice(-8);}).join('');
+}
+async function sha256(msg){
+  if(window.crypto&&window.crypto.subtle){
+    try{
+      var buf=await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(msg));
+      return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+    }catch(e){}
+  }
+  return _sha256fallback(msg);
+}
+
+document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+document.getElementById('loginUser').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+
+async function doLogin(){
+  const user=document.getElementById('loginUser').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginErr');
+  const btn=document.getElementById('loginBtn');
+  if(!user||!pass){err.textContent='Please enter username and password.';return}
+  btn.disabled=true;btn.textContent='Signing in…';err.textContent='';
+  try{
+    const hash=await sha256(pass);
+    const res=await fetch(API_URL+'?action=login&username='+encodeURIComponent(user)+'&passwordHash='+hash,{redirect:'follow'});
+    const data=await res.json();
+    if(data.error){err.textContent=data.error;btn.disabled=false;btn.textContent='Sign In';return}
+    _session={token:data.token,role:data.role,displayName:data.displayName,username:user};
+    sessionStorage.setItem('dri_session',JSON.stringify(_session));
+    showApp();
+  }catch(e){err.textContent='Connection error. Try again.';btn.disabled=false;btn.textContent='Sign In';}
+}
+
+function logout(){
+  _session=null;sessionStorage.removeItem('dri_session');
+  document.getElementById('adminApp').style.display='none';
+  document.getElementById('consultantView').style.display='none';
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('loginPass').value='';
+  document.getElementById('loginErr').textContent='';
+}
+
+function showCVMakerPublic(){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('cLogoutBtn').style.display='none';
+  document.getElementById('cRoleBadge').textContent='Guest';
+  document.getElementById('cDisplayName').textContent='';
+  document.getElementById('consultantView').style.display='block';
+}
+
+function showApp(){
+  document.getElementById('loginScreen').style.display='none';
+  if(getRole()==='admin'){
+    document.getElementById('hDisplayName').textContent=_session.displayName;
+    document.getElementById('adminApp').style.display='block';
+    loadConsultants();
+  } else {
+    document.getElementById('cDisplayName').textContent=_session.displayName;
+    document.getElementById('cRoleBadge').textContent='Consultant';
+    document.getElementById('cLogoutBtn').style.display='block';
+    document.getElementById('consultantView').style.display='block';
+  }
+}
+
+// ── RESTORE SESSION
+(function(){
+  const s=sessionStorage.getItem('dri_session');
+  if(s){try{_session=JSON.parse(s);showApp();}catch(e){}}
+})();
+
+// ── SAFE HTML ESCAPE (XSS prevention)
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+
+// ── STATE
+var consultants=[],currentSort=null,sortDir=1,undoStack=[],undoTimer=null;
+var VCOLS=['Name','Age','Expertise','Years Exp','Location','Hourly Rate (USD)','Availability'];
+
+// ── LOAD
+async function loadConsultants(isRetry){
+  setMeta('Loading…');
+  try{
+    const res=await fetch(API_URL+'?action=getConsultants&token='+encodeURIComponent(getToken()),{redirect:'follow'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const text=await res.text();
+    const data=JSON.parse(text);
+    if(data.error)throw new Error(data.error);
+    consultants=data;
+    populateFilters();renderTable();renderRemoveTable();
+    setMeta(consultants.length+' consultants');
+  }catch(err){
+    console.error(err);
+    if(!isRetry){setMeta('Retrying…');setTimeout(()=>loadConsultants(true),1500);}
+    else{document.querySelector('#mainTable tbody').innerHTML='<tr><td colspan="99" class="empty" style="color:var(--red)">⚠ Could not load.</td></tr>';setMeta('Error');}
+  }
+}
+
+// ── FILTERS
+function populateFilters(){
+  const locs=[...new Set(consultants.map(c=>c['Location']).filter(Boolean))].sort();
+  const exps=[...new Set(consultants.map(c=>c['Expertise']).filter(Boolean))].sort();
+  const ls=document.getElementById('locationFilter'),es=document.getElementById('expertiseFilter');
+  const lv=ls.value,ev=es.value;
+  ls.innerHTML='<option value="">All Locations</option>'+locs.map(l=>`<option value="${l}">${l}</option>`).join('');
+  es.innerHTML='<option value="">All Expertise</option>'+exps.map(e=>`<option value="${e}">${e}</option>`).join('');
+  ls.value=lv;es.value=ev;
+}
+function clearFilters(){
+  ['searchInput','availabilityFilter','locationFilter','expertiseFilter','statusFilter','rateMin','rateMax']
+    .forEach(id=>document.getElementById(id).value='');
+  renderTable();
+}
+function getFiltered(){
+  const s=(document.getElementById('searchInput').value||'').toLowerCase();
+  const av=document.getElementById('availabilityFilter').value;
+  const lo=document.getElementById('locationFilter').value;
+  const ex=document.getElementById('expertiseFilter').value;
+  const st=document.getElementById('statusFilter').value;
+  const rn=parseFloat(document.getElementById('rateMin').value)||0;
+  const rx=parseFloat(document.getElementById('rateMax').value)||Infinity;
+  return consultants.filter(c=>{
+    const rate=parseFloat(c['Hourly Rate (USD)'])||0;
+    return Object.values(c).join(' ').toLowerCase().includes(s)
+      &&(!av||c['Availability']===av)&&(!lo||c['Location']===lo)
+      &&(!ex||c['Expertise']===ex)&&(!st||c['Status']===st)
+      &&rate>=rn&&rate<=rx;
+  });
+}
+
+// ── RENDER HEAD
+function renderHead(){
+  const thead=document.querySelector('#mainTable thead');
+  let h='<tr>';
+  VCOLS.forEach(c=>{const a=currentSort===c?(sortDir===1?' ▲':' ▼'):'';h+=`<th onclick="sortBy('${c}')">${c}${a}</th>`;});
+  h+='<th>Score</th><th>CV</th><th style="width:70px"></th></tr>';
+  thead.innerHTML=h;
+}
+
+// ── RENDER TABLE
+function renderTable(){
+  const data=getFiltered();
+  const tbody=document.querySelector('#mainTable tbody');
+  tbody.innerHTML='';
+  setMeta(data.length+' of '+consultants.length+' consultants');
+  const thead=document.querySelector('#mainTable thead');
+  if(!thead.innerHTML)renderHead();
+  if(!data.length){tbody.innerHTML='<tr><td colspan="99" class="empty">No consultants match your filters.</td></tr>';return;}
+  data.forEach(row=>{
+    const id=row['ID'];
+    const safeName=esc(row['Name']||'');
+    let tr='<tr>';
+    VCOLS.forEach(c=>{
+      if(c==='Name'){
+        const ref=row['Referred By']?`<span class="ref-icon tipw" style="position:relative">i<span class="tip" style="font-weight:400">Referred by: ${esc(row['Referred By'])}</span></span>`:'';
+        tr+=`<td><div style="display:flex;align-items:center;gap:6px"><span class="nc">${esc(row[c])||'—'}</span>${ref}</div></td>`;
+      } else if(c==='Availability'){
+        const cl=row[c]==='Available'?'ba':'bb';
+        tr+=`<td><span class="badge ${cl}">${esc(row[c])||'—'}</span></td>`;
+      } else {
+        tr+=`<td>${row[c]!==undefined&&row[c]!==''?esc(row[c]):'—'}</td>`;
+      }
+    });
+    // Score
+    const score=parseInt(row['Score'])||0;
+    const stars='★'.repeat(score)+'☆'.repeat(5-score);
+    const scoreHtml=score>0?`<span class="score-stars" title="${row['Score Notes']||''}">${stars}</span>`:`<span style="color:var(--ink3);font-size:12px">—</span>`;
+    tr+=`<td>${scoreHtml}</td>`;
+    // CV
+    const rawLinks=(row['CV Link']||'').toString().trim();
+    const cvLinks=rawLinks.split(',').map(u=>u.trim()).filter(u=>u.startsWith('http'));
+    const cvHtml=cvLinks.length>0
+      ?cvLinks.map((u,i)=>`<a class="cv-tag" href="${u}" target="_blank" rel="noopener">CV${cvLinks.length>1?' '+(i+1):''} ↗</a>`).join('')
+      :`<span style="color:var(--ink3)">—</span>`;
+    tr+=`<td>${cvHtml}</td>`;
+    // Actions
+    tr+=`<td class="action-td"><div class="row-btns">`+
+      `<button class="rbtn rbtn-edit" title="Edit" onclick="openRowEdit('${id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>`+
+      `<button class="rbtn rbtn-del" title="Delete" onclick="confirmDeleteRow('${id}','${safeName}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6m4-6v6"/><path d="M9 6V4h6v2"/></svg></button>`+
+      `</div></td>`;
+    tr+='</tr>';
+    tbody.innerHTML+=tr;
+  });
+}
+
+// ── RENDER REMOVE TABLE
+function renderRemoveTable(){
+  const thead=document.querySelector('#removeTable thead');
+  const tbody=document.querySelector('#removeTable tbody');
+  thead.innerHTML='';tbody.innerHTML='';
+  if(!consultants.length){tbody.innerHTML='<tr><td colspan="99" class="empty">No consultants.</td></tr>';return;}
+  thead.innerHTML='<tr><th>Name</th><th>Expertise</th><th>Location</th><th>Status</th><th>Action</th></tr>';
+  consultants.forEach(row=>{
+    const cl=row['Availability']==='Available'?'ba':'bb';
+    const st=row['Status']==='Pending'?'<span class="status-pending">Pending</span>':`<span class="badge ${cl}">${esc(row['Availability'])||'—'}</span>`;
+    tbody.innerHTML+=`<tr><td style="font-weight:600">${esc(row['Name'])||'—'}</td><td>${esc(row['Expertise'])||'—'}</td><td>${esc(row['Location'])||'—'}</td><td>${st}</td><td><button class="bdel" onclick="confirmDeleteRow('${esc(row['ID'])}','${esc(row['Name'])}')">Delete</button></td></tr>`;
+  });
+}
+
+// ── SORT
+function sortBy(col){
+  sortDir=currentSort===col?sortDir*-1:1;currentSort=col;
+  consultants.sort((a,b)=>{const av=isNaN(a[col])?a[col]:+a[col],bv=isNaN(b[col])?b[col]:+b[col];return av>bv?sortDir:av<bv?-sortDir:0;});
+  renderHead();renderTable();
+}
+
+// ── TOOLTIP FLIP
+document.addEventListener('mouseenter',e=>{
+  if(!e.target||typeof e.target.closest!=='function')return;
+  const w=e.target.closest('.tipw');if(!w)return;
+  const t=w.querySelector('.tip');if(!t)return;
+  const r=w.getBoundingClientRect();
+  t.classList.toggle('flip',r.top>window.innerHeight*0.55);
+},true);
+
+// ── PANELS
+function openPanel(t){
+  document.getElementById('backdrop').classList.add('open');
+  if(t==='add')         document.getElementById('addPanel').classList.add('open');
+  else if(t==='remove'){renderRemoveTable();document.getElementById('removePanel').classList.add('open');}
+  else if(t==='trash') {loadTrash();document.getElementById('trashPanel').classList.add('open');}
+  else if(t==='history'){loadHistory();document.getElementById('historyPanel').classList.add('open');}
+  else if(t==='users') {loadUsers();document.getElementById('usersPanel').classList.add('open');}
+}
+function closePanel(){
+  ['backdrop','addPanel','removePanel','trashPanel','historyPanel','usersPanel'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.classList.remove('open');
+  });
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
+
+// ── MANAGE DROPDOWN
+function toggleManage(){
+  const body=document.getElementById('manageBody'),arrow=document.getElementById('manageArrow');
+  const open=body.classList.toggle('open');
+  arrow.style.transform=open?'rotate(180deg)':'';
+}
+
+// ── ADD
+document.getElementById('addForm').onsubmit=async e=>{
+  e.preventDefault();
+  const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Saving…';
+  const data=Object.fromEntries(new FormData(e.target));
+  const file=document.getElementById('cvFile').files[0];
+  let payload={action:'addConsultant',token:getToken(),data};
+  if(file){payload.file=await fileToBase64(file);payload.fileName=file.name;payload.mimeType=file.type;}
+  try{
+    await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},redirect:'follow',body:JSON.stringify(payload)});
+    e.target.reset();document.getElementById('fileLabel').textContent='Drop CV here or click to browse';
+    document.getElementById('fileDrop').classList.remove('hasfile');
+    await loadConsultants();showToast('Added "'+data['Name']+'"');closePanel();
+  }catch(err){console.error(err);alert('Failed to add.');}
+  btn.disabled=false;btn.textContent='Add Consultant';
+};
+
+// ── DELETE
+function confirmDeleteRow(id,name){
+  cancelInlineEdit();
+  document.querySelectorAll('.row-del-confirm.show').forEach(el=>{el.classList.remove('show');el.closest('.action-td').classList.remove('confirming');});
+  const delBtn=document.querySelector(`.rbtn-del[onclick="confirmDeleteRow('${id}','${name.replace(/'/g,"\\'")}')"]`);
+  if(!delBtn)return;const td=delBtn.closest('.action-td');if(!td)return;
+  let conf=td.querySelector('.row-del-confirm');
+  if(!conf){
+    conf=document.createElement('div');conf.className='row-del-confirm';
+    conf.innerHTML=`<button class="rdel-confirm-btn" onclick="doDeleteRow('${id}','${name.replace(/'/g,"\\'")}')">Confirm</button>`;
+    conf._handler=e=>{if(!conf.contains(e.target)){cancelDeleteConfirm(conf);document.removeEventListener('click',conf._handler);}};
+    setTimeout(()=>document.addEventListener('click',conf._handler),100);
+    td.appendChild(conf);
+  }
+  td.classList.add('confirming');requestAnimationFrame(()=>conf.classList.add('show'));
+}
+function cancelDeleteConfirm(el){
+  const conf=el.classList&&el.classList.contains('row-del-confirm')?el:null;if(!conf)return;
+  conf.classList.remove('show');const td=conf.closest('.action-td');if(td)td.classList.remove('confirming');
+}
+async function doDeleteRow(id,name){
+  const conf=document.querySelector('.row-del-confirm.show');
+  if(conf){conf.classList.remove('show');conf.closest('.action-td').classList.remove('confirming');}
+  consultants=consultants.filter(c=>String(c['ID'])!==String(id));renderTable();renderRemoveTable();
+  try{
+    await fetch(API_URL+'?action=deleteConsultant&id='+id+'&token='+encodeURIComponent(getToken()),{redirect:'follow'});
+    showToast('Moved "'+name+'" to Trash');
+  }catch(err){console.error(err);}
+}
+
+// ── INLINE EDIT
+function openRowEdit(id){
+  cancelInlineEdit();
+  const c=consultants.find(x=>String(x['ID'])===String(id));if(!c)return;
+  const btn=document.querySelector(`.rbtn-edit[onclick="openRowEdit('${id}')"]`);if(!btn)return;
+  const tr=btn.closest('tr');if(!tr)return;
+  const colCount=tr.querySelectorAll('td').length;
+  const editRow=document.createElement('tr');editRow.className='edit-row';editRow.dataset.editId=id;
+  const avOpts=['Available','Busy'].map(v=>`<option value="${v}"${c['Availability']===v?' selected':''}>${v}</option>`).join('');
+  const existingCv=(c['CV Link']||'').toString().trim();
+  const hasCv=existingCv.startsWith('http');
+  const cvSection=hasCv
+    ?`<div class="edit-field cv-option-group" style="flex-basis:100%"><label>CV</label>
+       <div class="cv-radio-row">
+         <label class="cv-radio-label selected" onclick="selectCvMode(this,'keep')"><input type="radio" name="cv-mode" value="keep" checked>Keep current</label>
+         <label class="cv-radio-label" onclick="selectCvMode(this,'replace')"><input type="radio" name="cv-mode" value="replace">Replace</label>
+         <label class="cv-radio-label" onclick="selectCvMode(this,'add')"><input type="radio" name="cv-mode" value="add">Add 2nd CV</label>
+       </div>
+       <div style="display:none" id="cvFileRow"><input type="file" id="ei-cv-file" accept=".pdf,.doc,.docx" style="font-size:12px"><a class="cv-current-link" href="${existingCv}" target="_blank">View current ↗</a></div>
+     </div>`
+    :`<div class="edit-field" style="flex-basis:100%"><label>Upload CV</label><input type="file" id="ei-cv-file" accept=".pdf,.doc,.docx" style="font-size:12px"></div>`;
+  editRow.innerHTML=`<td colspan="${colCount}"><div class="edit-row-inner">
+    <div class="edit-field edit-field-md"><label>Name</label><input id="ei-name" value="${(c['Name']||'').replace(/"/g,'&quot;')}"></div>
+    <div class="edit-field edit-field-sm"><label>Age</label><input id="ei-age" type="number" value="${c['Age']||''}"></div>
+    <div class="edit-field edit-field-lg"><label>Expertise</label><input id="ei-exp" value="${(c['Expertise']||'').replace(/"/g,'&quot;')}"></div>
+    <div class="edit-field edit-field-sm"><label>Yrs Exp</label><input id="ei-yrs" type="number" value="${c['Years Exp']||''}"></div>
+    <div class="edit-field edit-field-md"><label>Location</label><input id="ei-loc" value="${(c['Location']||'').replace(/"/g,'&quot;')}"></div>
+    <div class="edit-field edit-field-sm"><label>Rate</label><input id="ei-rate" type="number" value="${c['Hourly Rate (USD)']||''}"></div>
+    <div class="edit-field"><label>Availability</label><select id="ei-avail">${avOpts}</select></div>
+    <div class="edit-field edit-field-md"><label>Referred By</label><input id="ei-ref" value="${(c['Referred By']||'').replace(/"/g,'&quot;')}"></div>
+    <div class="edit-field edit-field-lg"><label>Summary</label><input id="ei-summary" value="${(c['Summary']||'').replace(/"/g,'&quot;')}"></div>
+    ${cvSection}
+    <div class="edit-actions">
+      <button class="ebtn-save" onclick="saveInlineEdit('${id}')">Save</button>
+      <button class="rbtn rbtn-edit" title="Score" onclick="openScoreRow('${id}')" style="width:auto;padding:7px 12px;font-size:12px;font-weight:600;border-radius:6px">⭐ Score</button>
+      <button class="ebtn-cancel" onclick="cancelInlineEdit()">Cancel</button>
+    </div>
+  </div></td>`;
+  tr.insertAdjacentElement('afterend',editRow);editRow.querySelector('#ei-name').focus();
+}
+function cancelInlineEdit(){const r=document.querySelector('.edit-row');if(r)r.remove();cancelScoreRow();}
+function selectCvMode(lbl,mode){
+  document.querySelectorAll('.cv-radio-label').forEach(l=>l.classList.remove('selected'));
+  lbl.classList.add('selected');lbl.querySelector('input').checked=true;
+  const fr=document.getElementById('cvFileRow');if(fr)fr.style.display=mode==='keep'?'none':'flex';
+}
+async function saveInlineEdit(id){
+  const c=consultants.find(x=>String(x['ID'])===String(id));
+  const name=document.getElementById('ei-name').value||c['Name'];
+  const cvMode=document.querySelector('input[name="cv-mode"]:checked');
+  const cvInput=document.getElementById('ei-cv-file');
+  const newFile=cvInput&&cvInput.files[0];
+  showConfirm({
+    msg:`Save changes to <strong>${name}</strong>?`,yesLabel:'Save',yesClass:'confirm-yes-blue',
+    onYes:async()=>{
+      const data={'ID':id,'Name':document.getElementById('ei-name').value,'Age':document.getElementById('ei-age').value,
+        'Expertise':document.getElementById('ei-exp').value,'Years Exp':document.getElementById('ei-yrs').value,
+        'Location':document.getElementById('ei-loc').value,'Hourly Rate (USD)':document.getElementById('ei-rate').value,
+        'Availability':document.getElementById('ei-avail').value,'Referred By':document.getElementById('ei-ref').value,
+        'Summary':document.getElementById('ei-summary').value,'CV Link':c['CV Link']||'',
+        'Score':c['Score']||'','Score Notes':c['Score Notes']||'','Status':c['Status']||'Active'};
+      let payload={action:'editConsultant',token:getToken(),data};
+      if(newFile){payload.file=await fileToBase64(newFile);payload.fileName=newFile.name;payload.mimeType=newFile.type;payload.cvMode=(cvMode&&cvMode.value)||'replace';payload.oldCvLink=c['CV Link']||'';}
+      try{
+        await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},redirect:'follow',body:JSON.stringify(payload)});
+        cancelInlineEdit();await loadConsultants();showToast('Updated "'+name+'"');
+      }catch(err){console.error(err);alert('Save failed.');}
+    }
+  });
+}
+
+// ── SCORING
+var _scoreId=null,_scoreVal=0;
+function openScoreRow(id){
+  cancelScoreRow();_scoreId=id;
+  const c=consultants.find(x=>String(x['ID'])===String(id));if(!c)return;
+  const editRow=document.querySelector('.edit-row');
+  const target=editRow||document.querySelector(`.rbtn-edit[onclick="openRowEdit('${id}')"]`)?.closest('tr');
+  if(!target)return;
+  _scoreVal=parseInt(c['Score'])||0;
+  const scoreRow=document.createElement('tr');scoreRow.className='score-row';scoreRow.id='scoreRowEl';
+  scoreRow.innerHTML=`<td colspan="99"><div class="score-inner">
+    <span style="font-size:13px;font-weight:600;color:var(--ink)">Score for ${c['Name']||'consultant'}:</span>
+    <div class="star-picker" id="starPicker">${[1,2,3,4,5].map(n=>`<button class="star-btn${n<=_scoreVal?' active':''}" onclick="setStar(${n})" type="button">★</button>`).join('')}</div>
+    <input class="score-note-input" id="scoreNoteInput" placeholder="Score note (optional)" value="${(c['Score Notes']||'').replace(/"/g,'&quot;')}">
+    <button class="sbtn-save" onclick="saveScore('${id}')">Save Score</button>
+    <button class="sbtn-cancel" onclick="cancelScoreRow()">Cancel</button>
+  </div></td>`;
+  const anchor=editRow||target;anchor.insertAdjacentElement('afterend',scoreRow);
+}
+function setStar(n){_scoreVal=n;document.querySelectorAll('.star-btn').forEach((b,i)=>b.classList.toggle('active',i<n));}
+function cancelScoreRow(){const r=document.getElementById('scoreRowEl');if(r)r.remove();_scoreId=null;}
+async function saveScore(id){
+  const note=document.getElementById('scoreNoteInput').value;
+  try{
+    await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},redirect:'follow',body:JSON.stringify({action:'scoreConsultant',token:getToken(),id,score:_scoreVal,scoreNotes:note})});
+    cancelScoreRow();await loadConsultants();showToast('Score saved');
+  }catch(err){console.error(err);alert('Score save failed.');}
+}
+
+// ── TRASH
+async function loadTrash(){
+  const thead=document.querySelector('#trashTable thead'),tbody=document.querySelector('#trashTable tbody');
+  thead.innerHTML='';tbody.innerHTML='<tr><td colspan="99" class="empty">Loading…</td></tr>';
+  try{
+    const res=await fetch(API_URL+'?action=getTrash&token='+encodeURIComponent(getToken()),{redirect:'follow'});
+    const data=await res.json();
+    if(!data.length){tbody.innerHTML='<tr><td colspan="99" class="empty">Trash is empty.</td></tr>';return;}
+    thead.innerHTML='<tr><th>Name</th><th>Expertise</th><th>Location</th><th>Deleted At</th><th>Action</th></tr>';
+    tbody.innerHTML='';
+    data.forEach(row=>{
+      const d=row['Deleted At']?new Date(row['Deleted At']).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+      tbody.innerHTML+=`<tr><td style="font-weight:600">${esc(row['Name'])||'—'}</td><td>${esc(row['Expertise'])||'—'}</td><td>${esc(row['Location'])||'—'}</td><td style="font-size:12px;color:var(--ink3)">${d}</td><td><button class="btn-ghost" style="border-radius:6px;font-size:12px;padding:4px 12px" onclick="restoreConsultant('${esc(row['ID'])}','${esc(row['Name'])}')">Restore</button></td></tr>`;
+    });
+  }catch(err){tbody.innerHTML='<tr><td colspan="99" class="empty" style="color:var(--red)">Failed.</td></tr>';}
+}
+async function restoreConsultant(id,name){
+  try{await fetch(API_URL+'?action=restoreConsultant&id='+id+'&token='+encodeURIComponent(getToken()),{redirect:'follow'});await loadConsultants();loadTrash();showToast('Restored "'+name+'"');}
+  catch(err){alert('Restore failed.');}
+}
+async function emptyTrash(){
+  if(!confirm('Permanently delete all trashed consultants?'))return;
+  try{await fetch(API_URL+'?action=emptyTrash&token='+encodeURIComponent(getToken()),{redirect:'follow'});loadTrash();}
+  catch(err){alert('Failed.');}
+}
+
+// ── HISTORY
+async function loadHistory(){
+  const thead=document.querySelector('#historyTable thead'),tbody=document.querySelector('#historyTable tbody');
+  thead.innerHTML='';tbody.innerHTML='<tr><td colspan="99" class="empty">Loading…</td></tr>';
+  try{
+    const res=await fetch(API_URL+'?action=getHistory&token='+encodeURIComponent(getToken()),{redirect:'follow'});
+    const data=await res.json();
+    if(!data.length){tbody.innerHTML='<tr><td colspan="99" class="empty">No history yet.</td></tr>';return;}
+    thead.innerHTML='<tr><th>Name</th><th>Expertise</th><th>Rate</th><th>Availability</th><th>Edited At</th></tr>';
+    tbody.innerHTML='';
+    data.forEach(row=>{
+      const d=row['Edited At']?new Date(row['Edited At']).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+      const cl=row['Availability']==='Available'?'ba':'bb';
+      tbody.innerHTML+=`<tr><td style="font-weight:600">${row['Name']||'—'}</td><td>${row['Expertise']||'—'}</td><td>${row['Hourly Rate (USD)']||'—'}</td><td><span class="badge ${cl}">${row['Availability']||'—'}</span></td><td style="font-size:12px;color:var(--ink3)">${d}</td></tr>`;
+    });
+  }catch(err){tbody.innerHTML='<tr><td colspan="99" class="empty" style="color:var(--red)">Failed.</td></tr>';}
+}
+async function clearHistory(){
+  if(!confirm('Clear all edit history?'))return;
+  try{await fetch(API_URL+'?action=clearHistory&token='+encodeURIComponent(getToken()),{redirect:'follow'});loadHistory();}
+  catch(err){alert('Failed.');}
+}
+
+// ── USER MANAGEMENT
+async function loadUsers(){
+  const list=document.getElementById('usersList');list.innerHTML='<div style="padding:20px;text-align:center;color:var(--ink3)">Loading…</div>';
+  try{
+    const res=await fetch(API_URL+'?action=getUsers&token='+encodeURIComponent(getToken()),{redirect:'follow'});
+    const data=await res.json();
+    if(!data.length){list.innerHTML='<div style="padding:20px;text-align:center;color:var(--ink3)">No users found.</div>';return;}
+    list.innerHTML=data.map(u=>`<div class="user-row">
+      <div class="user-info"><span class="user-name">${esc(u['DisplayName']||u['Username'])}</span><span style="font-size:12px;color:var(--ink3)">@${esc(u['Username'])}</span></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="user-role role-${esc(u['Role'])}">${esc(u['Role'])}</span>
+        <button class="user-del-btn" onclick="deleteUser('${esc(u['Username'])}')">Remove</button>
+      </div>
+    </div>`).join('');
+  }catch(err){list.innerHTML='<div style="padding:20px;color:var(--red)">Failed to load.</div>';}
+}
+document.getElementById('addUserForm').onsubmit=async e=>{
+  e.preventDefault();
+  const user=document.getElementById('nu-user').value.trim();
+  const name=document.getElementById('nu-name').value.trim();
+  const pass=document.getElementById('nu-pass').value;
+  const role=document.getElementById('nu-role').value;
+  if(pass.length<6){alert('Password must be at least 6 characters.');return;}
+  const hash=await sha256(pass);
+  try{
+    await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},redirect:'follow',body:JSON.stringify({action:'addUser',token:getToken(),username:user,displayName:name,passwordHash:hash,role})});
+    e.target.reset();loadUsers();showToast('User "'+user+'" created');
+  }catch(err){alert('Failed to create user.');}
+};
+async function deleteUser(username){
+  if(!confirm('Remove user "'+username+'"?'))return;
+  try{
+    await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},redirect:'follow',body:JSON.stringify({action:'deleteUser',token:getToken(),username})});
+    loadUsers();showToast('User removed');
+  }catch(err){alert('Failed.');}
+}
+
+// ── CV MAKER FORM (consultant submit)
+const cvDrop=document.getElementById('cvDropZone'),cvMakerFile=document.getElementById('cvMakerFile');
+cvMakerFile.addEventListener('change',()=>{if(cvMakerFile.files[0]){document.getElementById('cvDropLabel').textContent='✓ '+cvMakerFile.files[0].name;cvDrop.classList.add('hasfile');}});
+cvDrop.addEventListener('dragover',e=>{e.preventDefault();cvDrop.classList.add('dragover')});
+cvDrop.addEventListener('dragleave',()=>cvDrop.classList.remove('dragover'));
+cvDrop.addEventListener('drop',e=>{e.preventDefault();cvDrop.classList.remove('dragover');if(e.dataTransfer.files[0]){cvMakerFile.files=e.dataTransfer.files;document.getElementById('cvDropLabel').textContent='✓ '+e.dataTransfer.files[0].name;cvDrop.classList.add('hasfile');}});
+
+document.getElementById('cvMakerForm').onsubmit=async e=>{
+  e.preventDefault();
+  const btn=document.getElementById('cvSubmitBtn');btn.disabled=true;btn.textContent='Submitting…';
+  const data=Object.fromEntries(new FormData(e.target));
+  const file=cvMakerFile.files[0];
+  let payload={action:'submitCV',data};
+  if(file){payload.file=await fileToBase64(file);payload.fileName=file.name;payload.mimeType=file.type;}
+  try{
+    await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},redirect:'follow',body:JSON.stringify(payload)});
+    document.getElementById('cvMakerForm').style.display='none';
+    document.getElementById('cvSuccess').style.display='block';
+  }catch(err){btn.disabled=false;btn.textContent='Submit Profile to dRi';alert('Submission failed. Try again.');}
+};
+
+// ── FILE DROP (add form)
+const fd=document.getElementById('fileDrop'),cv=document.getElementById('cvFile'),fl=document.getElementById('fileLabel');
+cv.addEventListener('change',()=>{if(cv.files[0]){fl.textContent='✓ '+cv.files[0].name;fd.classList.add('hasfile');}});
+fd.addEventListener('dragover',e=>{e.preventDefault();fd.classList.add('dragover')});
+fd.addEventListener('dragleave',()=>fd.classList.remove('dragover'));
+fd.addEventListener('drop',e=>{e.preventDefault();fd.classList.remove('dragover');if(e.dataTransfer.files[0]){cv.files=e.dataTransfer.files;fl.textContent='✓ '+e.dataTransfer.files[0].name;fd.classList.add('hasfile');}});
+
+// ── CONFIRM BAR
+var _confirmCb=null;
+function showConfirm({msg,yesLabel,yesClass,onYes}){
+  _confirmCb=onYes;
+  document.getElementById('confirmMsg').innerHTML=msg||'Are you sure?';
+  const y=document.getElementById('confirmYesBtn');y.textContent=yesLabel||'Confirm';y.className='confirm-yes '+(yesClass||'confirm-yes-red');
+  document.getElementById('confirmBar').classList.add('open');
+}
+function confirmYes(){document.getElementById('confirmBar').classList.remove('open');if(_confirmCb){_confirmCb();_confirmCb=null;}}
+function confirmNo(){document.getElementById('confirmBar').classList.remove('open');_confirmCb=null;}
+
+// ── TOAST
+var _toastTimer=null;
+function showToast(msg){
+  clearTimeout(_toastTimer);
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toast').classList.remove('hidden');
+  _toastTimer=setTimeout(()=>document.getElementById('toast').classList.add('hidden'),3500);
+}
+function dismissToast(){clearTimeout(_toastTimer);document.getElementById('toast').classList.add('hidden');}
+
+// ── FILTER LISTENERS
+['searchInput','rateMin','rateMax'].forEach(id=>document.getElementById(id).addEventListener('input',renderTable));
+['availabilityFilter','locationFilter','expertiseFilter','statusFilter'].forEach(id=>document.getElementById(id).addEventListener('change',renderTable));
+
+// ── HELPERS
+function setMeta(t){const el=document.getElementById('hmeta');if(el)el.textContent=t;}
+function fileToBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.readAsDataURL(file);r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;});}
+</script>
+</body>
+</html>
